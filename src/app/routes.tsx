@@ -27,8 +27,9 @@ function RootLayout() {
 }
 
 function RequireAuth() {
-  const { isAuthenticated, authLoading, onboarded } = useAppState();
-  if (authLoading) {
+  const { isAuthenticated, authLoading, dataLoading, onboarded } = useAppState();
+  // Show spinner while auth resolves, or while we're waiting to confirm onboarded status
+  if (authLoading || (isAuthenticated && !onboarded && dataLoading)) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="w-6 h-6 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />

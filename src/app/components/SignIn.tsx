@@ -9,7 +9,7 @@ import { Leaf, Eye, EyeOff, ArrowRight, Mail, Lock, User, Building2, Check } fro
 export function SignIn() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { isAuthenticated, onboarded } = useAppState();
+  const { isAuthenticated, onboarded, authLoading, dataLoading } = useAppState();
   const [tab, setTab] = useState<"signin" | "register">(
     searchParams.get("tab") === "register" ? "register" : "signin"
   );
@@ -24,9 +24,10 @@ export function SignIn() {
   const [agreedTerms, setAgreedTerms] = useState(false);
 
   useEffect(() => {
+    if (authLoading || dataLoading) return;
     if (isAuthenticated && onboarded) navigate("/dashboard");
     else if (isAuthenticated && !onboarded) navigate("/onboarding");
-  }, [isAuthenticated, onboarded, navigate]);
+  }, [isAuthenticated, onboarded, authLoading, dataLoading, navigate]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
