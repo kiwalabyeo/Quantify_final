@@ -54,8 +54,19 @@ export async function apiSignin(email: string, password: string) {
 }
 
 export async function apiRequestPasswordReset(email: string) {
-  const redirectTo = `https://quantify-final-taupe.vercel.app/reset-password`;
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://quantify-final-taupe.vercel.app/reset-password",
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function apiSignInWithOAuth(provider: "google" | "github") {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: "https://quantify-final-taupe.vercel.app/signin",
+    },
+  });
   if (error) throw new Error(error.message);
 }
 

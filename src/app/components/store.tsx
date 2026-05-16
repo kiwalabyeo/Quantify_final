@@ -181,7 +181,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setIsAuthenticated(true);
         setUserId(session.user.id);
         setUserEmail(session.user.email ?? "");
-        setUserName(session.user.user_metadata?.name ?? session.user.email?.split("@")[0] ?? "");
+        // Google OAuth supplies full_name; email/password signup supplies name
+        setUserName(
+          session.user.user_metadata?.full_name ??
+          session.user.user_metadata?.name ??
+          session.user.email?.split("@")[0] ??
+          ""
+        );
 
         // Hydrate from localStorage first so onboarded state survives backend failures
         const localKey = `qai_settings_${session.user.id}`;

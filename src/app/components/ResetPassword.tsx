@@ -14,14 +14,16 @@ export function ResetPassword() {
   const [hasSession, setHasSession] = useState<boolean | null>(null);
   const [done, setDone] = useState(false);
 
-  // Supabase fires PASSWORD_RECOVERY when the user arrives via the email link.
+  // Rely solely on onAuthStateChange — getSession() races with the PKCE code exchange
+  // and can return null before Supabase has finished processing the recovery link.
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" || session) setHasSession(true);
-    });
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) setHasSession(true);
-      else setHasSession((prev) => prev ?? false);
+      if (event === "PASSWORD_RECOVERY") {
+        setHasSession(true);
+      } else if (event === "INITIAL_SESSION") {
+        // No recovery token present — mark the link as invalid
+        if (!session) setHasSession(false);
+      }
     });
     return () => subscription.unsubscribe();
   }, []);
