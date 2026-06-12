@@ -1,0 +1,130 @@
+Redesign the onboarding and dashboard experience for the Quantify carbon footprint tracking platform to support industry-specific workflows while preserving all existing functionality, navigation, calculations, reports, data models, and user flows.
+
+Goal
+
+Allow users to select their industry during onboarding and then receive a personalized dashboard and emissions tracking experience tailored to that industry.
+
+Onboarding Changes
+
+Add a new step during account setup:
+
+Step 1: Select Industry
+Examples:
+
+Agriculture / Farming
+Manufacturing
+Retail
+Logistics & Transportation
+Hospitality
+Construction
+Healthcare
+Education
+Technology & Offices
+Other
+
+Step 2: Select Emission Sources Relevant to the Business
+
+After selecting an industry, show recommended emissions sources grouped by:
+
+Scope 1 (Direct Emissions)
+
+Examples for Agriculture:
+
+Farm machinery diesel consumption
+Tractors
+Harvesters
+Irrigation pumps
+Generators
+Livestock emissions
+Refrigeration equipment leaks
+Company vehicles
+Scope 2 (Purchased Energy)
+
+Examples:
+
+Grid electricity
+Solar systems
+Purchased heating/cooling
+Cold storage facilities
+Scope 3 (Indirect Emissions)
+
+Examples:
+
+Employee commuting
+Business travel
+Fertilizer production emissions
+Feed production
+Transport of goods
+Waste disposal
+Packaging
+Water usage
+Supplier emissions
+
+Allow users to:
+
+Enable/disable categories
+Add custom emission sources
+Modify selections later in settings
+Personalized Dashboard
+
+After onboarding, show only widgets and metrics related to selected emission sources.
+
+For an Agriculture user:
+Dashboard should prioritize:
+
+Total farm emissions
+Fuel consumption
+Fertilizer emissions
+Livestock emissions
+Water usage
+Electricity usage
+Carbon trends
+Reduction recommendations
+AI insights relevant to farming
+
+Hide irrelevant cards until enabled.
+
+For a Logistics company:
+Prioritize:
+
+Fleet fuel consumption
+Vehicle emissions
+Route efficiency
+Transportation emissions
+Driver performance
+
+For Office/Technology businesses:
+Prioritize:
+
+Electricity consumption
+Employee commuting
+Business travel
+Cloud/server emissions
+Office waste
+Dashboard Layout
+
+Create a modular dashboard where widgets appear based on selected emission sources.
+
+Sections:
+
+Carbon Footprint Overview
+Industry-Specific Metrics
+Scope 1 Summary
+Scope 2 Summary
+Scope 3 Summary
+AI Recommendations
+Emission Trends
+Reduction Opportunities
+UX Requirements
+Maintain existing branding and visual design.
+Do not change existing calculations or functionality.
+Only improve onboarding, source selection, and dashboard personalization.
+Dashboard widgets should be dynamically generated from selected emission sources.
+Design should feel modern, clean, and enterprise-grade similar to sustainability platforms like Watershed, Persefoni, and Plan A.
+Include responsive desktop and mobile layouts.
+Create high-fidelity screens showing:
+Industry selection
+Emission source selection
+Agriculture dashboard example
+Logistics dashboard example
+Office/Technology dashboard example
